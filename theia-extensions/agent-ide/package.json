@@ -1,0 +1,47 @@
+{
+  "private": true,
+  "name": "theia-ide-agent-ide-ext",
+  "version": "1.68.201",
+  "description": "Agent IDE Orchestrator - chat-based agent with subagent, skills, command",
+  "dependencies": {
+    "@theia/ai-chat": "1.68.2",
+    "@theia/ai-core": "1.68.2",
+    "@theia/ai-ide": "1.68.2",
+    "@theia/core": "1.68.2",
+    "@theia/filesystem": "1.68.2",
+    "@theia/preferences": "1.68.2",
+    "@theia/task": "1.68.2",
+    "@theia/terminal": "1.68.2",
+    "@theia/workspace": "1.68.2",
+    "body-parser": "^1.17.2"
+  },
+  "devDependencies": {
+    "rimraf": "^2.7.1",
+    "typescript": "^4.5.5"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/agent-orchestrator-frontend-module",
+      "backend": "lib/node/agent-orchestrator-backend-module"
+    }
+  ],
+  "keywords": ["theia-extension", "agent", "ai"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eclipse-theia/theia-ide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eclipse-theia/theia-ide/issues"
+  },
+  "homepage": "https://github.com/eclipse-theia/theia-ide",
+  "files": ["lib", "src"],
+  "scripts": {
+    "clean": "rimraf lib *.tsbuildinfo",
+    "build": "tsc -b",
+    "lint": "eslint --ext js,jsx,ts,tsx src",
+    "lint:fix": "eslint --ext js,jsx,ts,tsx src --fix",
+    "update:theia": "ts-node ../../scripts/update-theia-version.ts",
+    "update:next": "ts-node ../../scripts/update-theia-version.ts next"
+  }
+}

@@ -1,0 +1,44 @@
+---
+description: 구현/소스 생성 시 각 함수에 주석(JSDoc/TSDoc) 추가
+alwaysApply: true
+---
+
+# 함수별 주석 규칙
+
+구현 요청 후 소스를 생성할 때 **모든 함수**에 다음 형식의 주석을 추가한다.
+
+## 적용 대상
+
+- 새로 작성하는 함수
+- 기존 코드를 수정·추가할 때 추가되는 함수
+
+## 주석 형식
+
+- **TypeScript/JavaScript**: JSDoc 또는 TSDoc 스타일
+- **한 줄 요약** + 필요 시 `@param`, `@returns`, `@throws` 사용
+
+### 예시 (TypeScript)
+
+```typescript
+/**
+ * 에이전트 태스크를 실행하고 결과를 반환한다.
+ * @param taskId - 실행할 태스크 ID
+ * @param options - 실행 옵션 (선택)
+ * @returns 태스크 실행 결과
+ * @throws AgentError 태스크 실행 실패 시
+ */
+async runTask(taskId: string, options?: RunOptions): Promise<TaskResult> {
+  // ...
+}
+```
+
+### 다른 언어
+
+- **Python**: docstring (Google/NumPy 스타일 권장)
+- **기타**: 해당 언어 관례에 맞는 블록 주석
+
+## 요약
+
+- 각 함수에는 **목적(한 줄 요약)** 을 반드시 포함한다.
+- 파라미터·반환값·예외가 있으면 주석에 명시한다.
+- 이미 주석이 있는 함수는 불필요하게 중복 작성하지 않는다.

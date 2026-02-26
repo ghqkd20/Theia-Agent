@@ -1,0 +1,14 @@
+---
+description: /record 입력 시 변경 기록 서브에이전트 실행
+globs:
+alwaysApply: false
+---
+
+# /record 커맨드
+
+사용자가 채팅에서 **/record** 를 입력하면:
+
+1. **change-recorder** 서브에이전트를 호출한다.
+2. 해당 에이전트가 `.cursor/change-log.md` 를 읽고, 현재 git 변경 사항을 반영해 일자별 변경 기록을 업데이트하게 한다.
+
+다른 설명 없이 "/record" 만 보내도 위 규칙을 적용한다.
